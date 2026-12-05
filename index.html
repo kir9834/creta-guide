@@ -32,6 +32,20 @@ nav{background:#fff;border-color:var(--line);box-shadow:0 2px 6px #15293808}nav 
 .equipment-body{padding-bottom:14px}
 .equipment-body .wheel-key{min-width:76px;font-weight:650}
 .equipment-body .guide-row p{margin:0 0 14px}
+
+.starline-remote{padding:10px 0 16px}
+.starline-remote h4{margin:0 0 8px;font-size:1.04rem}
+.starline-keys{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:10px 0 0}
+.starline-keys span{display:inline-grid;place-items:center;min-width:32px;min-height:32px;border-radius:8px;color:white;background:#35414c;font-weight:700}
+.starline-keys span:first-child{background:#a82a3b}
+.starline-keys small{color:#54606a;font-size:.88rem}
+.starline-command{margin-top:12px;padding:12px 14px;background:#f4f6f7;border-radius:10px}
+.starline-command p,.starline-command dl{margin:0}
+.starline-command dl{margin-top:10px}
+.starline-command dt{font-weight:700}
+.starline-command dd{margin:3px 0 10px}
+.starline-command dd:last-child{margin-bottom:0}
+.starline-remote .wheel-source{margin-top:8px}
 </style></head><body><div id="app"></div><noscript>Включи JavaScript, чтобы открыть интерактивную шпаргалку.</noscript>
 <!-- React 18.3.1 and React DOM are bundled for offline use. Vehicle image: Hyundai Creta brochure, Hyundai Motor Company. -->
 <script>/**
@@ -832,7 +846,7 @@ const clusterHints = [
     ["⚠", "Понять предупреждение на экране", "Если экран показывает открытую дверь или багажник, остановись и плотно закрой их. Сообщение о перегреве или красная маслёнка при работающем моторе — безопасно остановись и заглуши двигатель. Другие символы можно найти в карточках лампочек ниже."],
     ["ТО / ⚙", "Посмотреть напоминание о сервисе", "Если на панели включён сервисный интервал, экран показывает, сколько осталось до обслуживания в километрах или днях. Если срок подошёл, сверь его с историей обслуживания. Сбрасывай напоминание после выполненного ТО."]
 ];
-function EquipmentGuide({ id, title, icon, intro, rows, source }) {
+function EquipmentGuide({ id, title, icon, intro, rows, source, sourceLabel = "Руководство Hyundai Creta", children }) {
     return React.createElement("details", { className: "guide equipment-guide", id: id },
         React.createElement("summary", { className: "equipment-summary" },
             React.createElement("span", { className: "small-icon" },
@@ -842,13 +856,62 @@ function EquipmentGuide({ id, title, icon, intro, rows, source }) {
                 React.createElement("small", null, intro)),
             React.createElement(Icon, { name: "down", size: 18 })),
         React.createElement("div", { className: "equipment-body" },
+            children,
             rows.map(([mark, label, tip]) => React.createElement("details", { className: "guide-row", key: label },
                 React.createElement("summary", null,
                     React.createElement("span", { className: "wheel-key" }, mark),
                     React.createElement("span", { className: "control-title" }, label),
                     React.createElement(Icon, { name: "down", size: 18 })),
                 React.createElement("p", null, tip))),
-            React.createElement("a", { className: "wheel-source", href: source, target: "_blank", rel: "noreferrer" }, "\u0420\u0443\u043A\u043E\u0432\u043E\u0434\u0441\u0442\u0432\u043E Hyundai Creta")));
+            React.createElement("a", { className: "wheel-source", href: source, target: "_blank", rel: "noreferrer" }, sourceLabel)));
+}
+const starLineHints = [
+    ["1 · коротко", "Поставить машину на охрану", "На стоянке заглуши мотор и закрой двери, капот и багажник. Коротко нажми кнопку 1 на основном брелке StarLine. Дождись подтверждения на дисплее. Закрытый замок означает, что охрана включена."],
+    ["2 · коротко", "Снять машину с охраны", "Коротко нажми кнопку 2 на основном брелке. Дождись подтверждения и открытого замка на экране, затем открывай дверь. Если брелок не ответил, подойди ближе к машине."],
+    ["3 · коротко", "Проверить состояние машины", "Короткое нажатие кнопки 3 на брелке с дисплеем запрашивает состояние машины. На экране на несколько секунд появляются показания, например напряжение аккумулятора и температура. Набор показаний зависит от версии и подключённых датчиков."],
+    ["⚠", "Брелок предупреждает после закрытия", "Посмотри, какая зона отмечена на экране. Если показана дверь, капот или багажник, сними охрану, закрой эту часть до конца и поставь машину на охрану снова. Если предупреждение повторяется при закрытой машине, покажи её установщику сигнализации."],
+    ["AAA", "Брелок не отвечает", "Подойди ближе и попробуй ещё раз. Если экран тусклый или виден значок разряда, замени батарейку. В основном брелке с дисплеем обычно одна AAA 1,5 В. В запасном брелке элемент питания может быть другим, сверь маркировку под крышкой."],
+    ["P", "Как работает автозапуск", "Мотор сам остановится, когда таймер дойдёт до нуля. Повтори команду запуска, чтобы добавить 5 минут. После продления на таймере будет не больше 30 минут. На этой Creta запуск работает с брелка, GSM-модуля нет."],
+    ["P + ручник", "Как подготовить машину", "Пробуй на открытом воздухе рядом с машиной. При парковке удерживай тормоз, переведи рычаг в P, затяни ручник, заглуши двигатель и выключи зажигание. Выйди, убедись, что капот, двери и багажник закрыты, и поставь машину на охрану. В гараже и на закрытой парковке мотор с брелка не запускай."],
+    ["ЗПУС / r10", "Как понять, что мотор завёлся", "«ЗПУС» значит, что сигнализация начала попытку запуска. Успешный запуск подтверждают значок работающего двигателя и таймер, например r10 или r20. Число показывает, сколько минут осталось до остановки двигателя."],
+    ["ОСТ", "Что проверить, если мотор не завёлся", "«ОСТ» — запуск не состоялся. Проверь P, ручник, закрытый капот и выключенное зажигание. Если всё в порядке, проверь топливо и аккумулятор. Если запуск всё равно не срабатывает, обратись к установщику."],
+    ["К поездке", "Как поехать после прогрева", "Заглуши мотор с брелка, сними охрану и заведи машину как обычно. Как перейти к поездке без остановки мотора, уточни у установщика."]
+];
+function StarLineRemote() {
+    const h = React.createElement;
+    return h("div", { className: "starline-remote" },
+        h("h4", null, "Твой брелок · вертикальный экран"),
+        h("p", null, "Кнопки идут от красной к кольцу. № 4 — крайняя чёрная у кольца."),
+        h("div", { className: "starline-keys", "aria-hidden": "true" },
+            h("span", null, "1"),
+            h("span", null, "2"),
+            h("span", null, "3"),
+            h("span", null, "4"),
+            h("small", null, "Кольцо для ключей")),
+        h("div", { className: "starline-command" },
+            h("p", null, "Запускай на открытом воздухе: рычаг в P, ручник затянут, зажигание выключено, капот закрыт."),
+            h("dl", null,
+                h("dt", null, "Запустить двигатель с брелка"),
+                h("dd", null, "Зажми красную кнопку № 1 до двух мелодичных сигналов и отпусти. «ЗПУС» — идёт запуск. Значок работающего двигателя и таймер (например r10) — мотор завёлся, число показывает минуты до остановки. «ОСТ» — запуск не состоялся. Проверь P, ручник, закрытый капот и выключенное зажигание."),
+                h("dt", null, "Заглушить двигатель с брелка"),
+                h("dd", null, "Зажми красную № 1 до первого звукового сигнала и отпусти. Сразу коротко нажми крайнюю чёрную № 4 у кольца. Значок работающего двигателя исчезнет."))),
+        h("a", {
+            className: "wheel-source",
+            href: "https://support.starline.ru/uploaded/file/13469/2/11/342e8faf284924f2f5abb7898de47eae.pdf#page=158",
+            target: "_blank",
+            rel: "noreferrer"
+        }, "Схема кнопок StarLine"));
+}
+function AlarmGuide() {
+    return React.createElement(EquipmentGuide, {
+        id: "starline-guide",
+        title: "Сигнализация StarLine A93",
+        icon: "key",
+        intro: "Кнопки твоего брелка, запуск и остановка двигателя.",
+        rows: starLineHints,
+        source: "https://support.starline.ru/uploaded/file/13469/2/11/3b51d9a2b34e002c9a43e554633d1349.pdf#page=96",
+        sourceLabel: "Автозапуск в руководстве StarLine A93"
+    }, React.createElement(StarLineRemote));
 }
 function RadioGuide() {
     return React.createElement(EquipmentGuide, { id: "radio-guide", title: "\u041C\u0430\u0433\u043D\u0438\u0442\u043E\u043B\u0430", icon: "controls", intro: "\u0420\u0430\u0434\u0438\u043E, \u043C\u0443\u0437\u044B\u043A\u0430 \u0438 \u043F\u043E\u0434\u043A\u043B\u044E\u0447\u0435\u043D\u0438\u0435 \u0442\u0435\u043B\u0435\u0444\u043E\u043D\u0430. \u041D\u0430\u0437\u0432\u0430\u043D\u0438\u044F \u043A\u043D\u043E\u043F\u043E\u043A \u0437\u0430\u0432\u0438\u0441\u044F\u0442 \u043E\u0442 \u0432\u0435\u0440\u0441\u0438\u0438 \u043C\u0430\u0433\u043D\u0438\u0442\u043E\u043B\u044B.", rows: audioHints, source: "https://almaty.hyundai.kz/userdata/files/creta_ru.pdf#page=217" });
@@ -948,6 +1011,7 @@ function Guides({ items, title, desc }) { return React.createElement(React.Fragm
             React.createElement("p", null, desc))),
     React.createElement("div", { className: "guides" },
         items === comfort && React.createElement(RadioGuide, null),
+        items === comfort && React.createElement(AlarmGuide, null),
         items === comfort && React.createElement(WheelGuide, null),
         items.map(([id, label, rows]) => React.createElement("article", { className: "guide", key: id },
             React.createElement("div", { className: "guide-head" },
